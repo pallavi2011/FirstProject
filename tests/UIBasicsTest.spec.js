@@ -6,6 +6,8 @@ test('Browser context Test', async ({browser}) => {
     const context =  await browser.newContext();
     
     const page = await context.newPage();
+    //block css and images
+    page.route('**/*.css', route => route.abort());
     const userName = page.locator('#username');
     const signInBtn = page.locator('#signInBtn');
     const password = page.locator('[type="password"]');
